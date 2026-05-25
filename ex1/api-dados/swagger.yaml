@@ -1,0 +1,254 @@
+openapi: 3.0.3
+info:
+  title: Jogos de Tabuleiro API
+  version: 1.0.0
+  description: API de dados para gestão de jogos de tabuleiro.
+servers:
+  - url: /api
+tags:
+  - name: Jogos
+    description: Gestão de jogos de tabuleiro
+  - name: Autores
+    description: Listagem de autores
+  - name: Categorias
+    description: Listagem de categorias
+
+paths:
+  /jogos:
+    get:
+      tags: [Jogos]
+      summary: Listar todos os jogos (suporta ?editora=EEEE)
+      parameters:
+        - in: query
+          name: editora
+          schema:
+            type: string
+          description: Filtrar por id da editora
+      responses:
+        "200":
+          description: Lista de jogos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JogoResumo"
+    post:
+      tags: [Jogos]
+      summary: Acrescentar um novo jogo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JogoInput"
+      responses:
+        "201":
+          description: Jogo criado.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /jogos/{id}:
+    get:
+      tags: [Jogos]
+      summary: Consultar um jogo completo
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Jogo encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JogoCompleto"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Jogos]
+      summary: Alterar um jogo existente
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JogoInput"
+      responses:
+        "200":
+          description: Jogo atualizado.
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Jogos]
+      summary: Eliminar um jogo
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Jogo eliminado.
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /autores:
+    get:
+      tags: [Autores]
+      summary: Listar autores ordenados alfabeticamente (sem repetições)
+      responses:
+        "200":
+          description: Lista de autores com os seus jogos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AutorComJogos"
+
+  /categorias:
+    get:
+      tags: [Categorias]
+      summary: Listar categorias ordenadas alfabeticamente (sem repetições)
+      responses:
+        "200":
+          description: Lista de categorias com os seus jogos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoriaComJogos"
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        example: catan
+      description: id do jogo (campo id do dataset, ex. "catan", ou _id Mongo de 24 caracteres)
+
+  responses:
+    BadRequest:
+      description: Pedido inválido.
+    NotFound:
+      description: Recurso não encontrado.
+
+  schemas:
+    JogoResumo:
+      type: object
+      properties:
+        _id:        { type: string }
+        id:         { type: string }
+        name:       { type: string }
+        year:       { type: integer }
+        category:   { type: string }
+        minPlayers: { type: integer }
+
+    JogoCompleto:
+      allOf:
+        - $ref: "#/components/schemas/JogoResumo"
+        - type: object
+          properties:
+            maxPlayers:         { type: integer }
+            playingTimeMinutes: { type: integer }
+            descriptionEN:      { type: string }
+            autores:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:   { type: string }
+                  name: { type: string }
+            editoras:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:      { type: string }
+                  name:    { type: string }
+                  country: { type: string }
+            mecanicas:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:   { type: string }
+                  name: { type: string }
+            premios:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:   { type: string }
+                  name: { type: string }
+                  year: { type: integer }
+
+    JogoInput:
+      type: object
+      required: [id, name, year, category, minPlayers, maxPlayers]
+      properties:
+        id:                 { type: string }
+        name:               { type: string }
+        year:               { type: integer }
+        category:           { type: string }
+        minPlayers:         { type: integer }
+        maxPlayers:         { type: integer }
+        playingTimeMinutes: { type: integer }
+        descriptionEN:      { type: string }
+        autores:
+          type: array
+          items:
+            type: object
+            properties:
+              id:   { type: string }
+              name: { type: string }
+        editoras:
+          type: array
+          items:
+            type: object
+            properties:
+              id:      { type: string }
+              name:    { type: string }
+              country: { type: string }
+        mecanicas:
+          type: array
+          items:
+            type: object
+            properties:
+              id:   { type: string }
+              name: { type: string }
+        premios:
+          type: array
+          items:
+            type: object
+            properties:
+              id:   { type: string }
+              name: { type: string }
+              year: { type: integer }
+
+    JogoRef:
+      type: object
+      properties:
+        id:   { type: string }
+        name: { type: string }
+
+    AutorComJogos:
+      type: object
+      properties:
+        id:    { type: string }
+        name:  { type: string }
+        jogos:
+          type: array
+          items:
+            $ref: "#/components/schemas/JogoRef"
+
+    CategoriaComJogos:
+      type: object
+      properties:
+        categoria: { type: string }
+        jogos:
+          type: array
+          items:
+            $ref: "#/components/schemas/JogoRef"

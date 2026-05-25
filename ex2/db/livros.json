@@ -1,0 +1,58 @@
+[
+  {
+    "titulo": "O Nome da Rosa",
+    "autor": "Umberto Eco",
+    "paginas": 502,
+    "genero": "Romance Histórico",
+    "lido": true
+  },
+  {
+    "titulo": "1984",
+    "autor": "George Orwell",
+    "paginas": 328,
+    "genero": "Ficção Científica",
+    "lido": true
+  },
+  {
+    "titulo": "O Senhor dos Anéis",
+    "autor": "J.R.R. Tolkien",
+    "paginas": 1178,
+    "genero": "Fantasia",
+    "lido": false
+  },
+  {
+    "titulo": "Cem Anos de Solidão",
+    "autor": "Gabriel García Márquez",
+    "paginas": 448,
+    "genero": "Realismo Mágico",
+    "lido": false
+  },
+  {
+    "titulo": "Crime e Castigo",
+    "autor": "Fyodor Dostoevsky",
+    "paginas": 671,
+    "genero": "Romance",
+    "lido": true
+  },
+  {
+    "titulo": "Duna",
+    "autor": "Frank Herbert",
+    "paginas": 688,
+    "genero": "Ficção Científica",
+    "lido": false
+  },
+  {
+    "titulo": "O Apanhador no Centeio",
+    "autor": "J.D. Salinger",
+    "paginas": 214,
+    "genero": "Romance",
+    "lido": false
+  },
+  {
+    "titulo": "Admirável Mundo Novo",
+    "autor": "Aldous Huxley",
+    "paginas": 311,
+    "genero": "Ficção Científica",
+    "lido": true
+  }
+]

@@ -1,0 +1,39 @@
+services:
+  mongodb:
+    build: ./db
+    container_name: mongo-leituras
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - internal
+
+  api:
+    build: ./api_dados
+    container_name: api-leituras
+    ports:
+      - "19020:19020"
+    environment:
+      - PORT=19020
+      - MONGO_HOST=mongodb
+      - MONGO_DB=leituras
+    depends_on:
+      - mongodb
+    networks:
+      - internal
+
+  interface:
+    build: ./interface
+    container_name: interface-leituras
+    ports:
+      - "19021:19021"
+    depends_on:
+      - api
+    networks:
+      - internal
+
+volumes:
+  mongo_data:
+
+networks:
+  internal:
+    driver: bridge

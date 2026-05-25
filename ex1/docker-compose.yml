@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    build: ./db
+    container_name: mongo-jogos
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - internal
+
+  api:
+    build: ./api-dados
+    container_name: api-jogos
+    ports:
+      - "17000:17000"
+    environment:
+      - PORT=17000
+    depends_on:
+      - mongodb
+    networks:
+      - internal
+
+volumes:
+  mongo_data:
+
+networks:
+  internal:
+    driver: bridge
